@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yididiya Bishaw | Computer Science Graduate & Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+        :root {
+            --primary: 34 211 238;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .section {
+            scroll-margin-top: 80px;
+        }
+
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: rgb(34 211 238);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(to right, rgb(34 211 238), rgb(103 232 249));
+            transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .timeline-dot {
+            box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.3);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .project-img {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-950 text-slate-200 overflow-x-hidden">
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-9 h-9 bg-cyan-400 rounded-2xl flex items-center justify-center text-slate-950 font-bold text-xl">
+                    YB</div>
+                <span class="heading-font text-2xl font-semibold tracking-tighter">Yididiya</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" class="nav-link hover:text-cyan-400 transition-colors">About</a>
+                <a href="#experience" class="nav-link hover:text-cyan-400 transition-colors">Experience</a>
+                <a href="#projects" class="nav-link hover:text-cyan-400 transition-colors">Projects</a>
+                <a href="#skills" class="nav-link hover:text-cyan-400 transition-colors">Skills</a>
+                <a href="#contact" class="nav-link hover:text-cyan-400 transition-colors">Contact</a>
+            </div>
+ 
+           <div class="flex items-center gap-4">
+                <a href="cv.pdf"
+                    class="px-6 py-3 bg-white text-slate-900 rounded-3xl font-semibold flex items-center gap-2 hover:bg-cyan-400 transition-all text-sm"
+                    download>
+                    <i class="fas fa-download"></i>
+                    <span>Download CV</span>
+                </a>
+                <a href="cv.pdf" target="_blank"
+                    class="px-6 py-3 border border-white/30 hover:border-white/70 font-medium rounded-3xl transition-all text-sm">
+                    View Resume
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero-bg min-h-screen flex items-center relative pt-20">
+        <div class="absolute inset-0 bg-[radial-gradient(at_center,#22d3ee_0%,transparent_70%)] opacity-10"></div>
+
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div
+                    class="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-500/10 border border-emerald-400/30 rounded-3xl text-sm font-medium">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    Open to Full-Time Opportunities
+                </div>
+
+                <h1 class="heading-font text-6xl md:text-7xl font-bold leading-none tracking-tighter">
+                    Yididiya Bishaw
+                </h1>
+
+                <div class="text-2xl md:text-3xl text-cyan-400 font-medium">
+                    Computer Science Graduate
+                </div>
+
+                <div class="text-xl text-slate-300 max-w-md">
+                    Full Stack Developer | IT Support | System Administration
+                </div>
+
+                <p class="text-lg text-slate-400 max-w-lg">
+                    Passionate about building scalable web applications, optimizing networks, and delivering reliable IT
+                    solutions. Seeking full-time roles where I can contribute technical expertise and problem-solving
+                    skills.
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects"
+                        class="px-8 py-4 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold rounded-3xl flex items-center gap-3 transition-all">
+                        View My Projects
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Professional skill tags -->
+                <div class="flex flex-wrap gap-3 mt-6">
+                    <span
+                        class="px-5 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-sm font-medium">Full
+                        Stack Development</span>
+                    <span
+                        class="px-5 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-sm font-medium">Networking</span>
+                    <span class="px-5 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-sm font-medium">IT
+                        Support &amp; SysAdmin</span>
+                    <span
+                        class="px-5 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-sm font-medium">Open
+                        to Work</span>
+                </div>
+
+                <!-- Social Icons in Hero -->
+                <div class="flex items-center gap-8 pt-4">
+                    <a href="https://github.com/yididiya12" target="_blank"
+                        class="text-slate-400 hover:text-cyan-400 transition-colors">
+                        <i class="fab fa-github text-3xl"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/yididiya-bishaw-5b5592363/" target="_blank"
+                        class="text-slate-400 hover:text-cyan-400 transition-colors">
+                        <i class="fab fa-linkedin text-3xl"></i>
+                    </a>
+                    <a href="mailto:yididiyabishawyidu@gmail.com"
+                        class="text-slate-400 hover:text-cyan-400 transition-colors">
+                        <i class="fas fa-envelope text-3xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative flex justify-center">
+                <div
+                    class="w-80 h-80 md:w-96 md:h-96 rounded-[4rem] overflow-hidden border-4 border-white/20 shadow-2xl">
+                    <img src="im1.jpg" alt="Yididiya Bishaw" class="w-full h-full object-cover">
+                </div>
+
+                <!-- Floating badges -->
+                <div
+                    class="absolute -top-6 -right-6 glass px-6 py-3 rounded-3xl text-sm flex items-center gap-3 shadow-xl">
+                    <i class="fas fa-code text-cyan-400"></i>
+                    <div>
+                        <div class="font-semibold">Full Stack</div>
+                    </div>
+                </div>
+
+                <div
+                    class="absolute -bottom-6 -left-8 glass px-6 py-3 rounded-3xl text-sm flex items-center gap-3 shadow-xl">
+                    <i class="fas fa-network-wired text-cyan-400"></i>
+                    <div>
+                        <div class="font-semibold">Network Operations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center">
+            <div class="text-xs tracking-widest mb-2">SCROLL TO EXPLORE</div>
+            <i class="fas fa-chevron-down animate-bounce text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section py-24 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-16">
+                <div class="md:col-span-5">
+                    <h2 class="heading-font text-5xl font-bold mb-6">About Me</h2>
+                    <div class="h-1 w-20 bg-cyan-400 rounded mb-8"></div>
+                    <p class="text-lg text-slate-300 leading-relaxed">
+                        I am a Computer Science graduate with a strong passion for Website  development, networking, data sience  and
+                        IT operations.
+                        My hands-on experience on full-stack development, network infrastructure, system
+                        administration, and customer-facing technical support.
+                    </p>
+                    <p class="text-lg text-slate-300 leading-relaxed mt-6">
+                        My internship at Ethio Telecom significantly strengthened my practical skills.
+                        I thrive on learning new technologies and building real-world software solutions. I am currently
+                        seeking a full-time position in full stack development, networking, or IT support and data science.
+                        </p>
+                    </p>
+                    
+                </div>
+
+                <div class="md:col-span-7">
+                    <div class="glass rounded-3xl p-8">
+                        <h3 class="text-xl font-semibold mb-8 flex items-center gap-3">
+                            <i class="fas fa-graduation-cap"></i>
+                            Education
+                        </h3>
+                        <div class="space-y-10">
+                            <div class="flex gap-6">
+                                <div class="w-20 text-right text-sm font-medium text-slate-400">2026</div>
+                                <div>
+                                    <div class="font-semibold">BSc in Computer Science</div>
+                                    <div class="text-cyan-400">Hawassa University</div>
+                                    <div class="text-sm text-slate-400 mt-1">Strong academic performance with focus on
+                                        web development and networking</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section py-24 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="heading-font text-5xl font-bold text-center mb-16">Professional Experience</h2>
+
+            <div class="max-w-4xl mx-auto space-y-12">
+                <!-- Ethio Telecom -->
+                <div class="glass rounded-3xl p-10 relative">
+                    <div
+                        class="absolute -left-3 top-10 w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center text-slate-950 text-xs font-bold">
+                        ET</div>
+
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <div class="text-2xl font-semibold">Network Operations & Maintenance Intern</div>
+                            <div class="text-cyan-400">Ethio Telecom • 2025</div>
+                        </div>
+                        <span class="text-sm bg-white/10 px-4 py-2 rounded-3xl">Internship</span>
+                    </div>
+
+                    <p class="text-slate-300 mb-6">
+                        My experience at Ethio Telecom strengthened my practical skills in networking, troubleshooting,
+                        monitoring, and security awareness.
+                    </p>
+
+                    <ul class="grid md:grid-cols-2 gap-x-8 gap-y-3 text-slate-300">
+                        <li class="flex gap-3"><i class="fas fa-check text-cyan-400 mt-1"></i> Network operation and
+                            maintenance</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-cyan-400 mt-1"></i> Network monitoring &
+                            troubleshooting</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-cyan-400 mt-1"></i> VLAN configuration</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-cyan-400 mt-1"></i> Router & switch
+                            configuration</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-cyan-400 mt-1"></i> DHCP & Static IP
+                            management</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-cyan-400 mt-1"></i> Cisco networking & fiber
+                            optics</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-cyan-400 mt-1"></i> Data center exposure</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-cyan-400 mt-1"></i> Security awareness & team
+                            collaboration</li>
+                    </ul>
+                </div>
+
+                <!-- CBE Birr Agent -->
+                <div class="glass rounded-3xl p-10 relative">
+                    <div
+                        class="absolute -left-3 top-10 w-6 h-6 bg-emerald-400 rounded-full flex items-center justify-center text-slate-950 text-xs font-bold">
+                        CBE</div>
+
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <div class="text-2xl font-semibold">CBE Birr Agent</div>
+                            <div class="text-cyan-400">Commercial Bank of Ethiopia</div>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-3 text-slate-300">
+                        <li class="flex gap-3"><i class="fas fa-check text-cyan-400 mt-1"></i> Assisted customers with
+                            digital banking services and mobile banking support</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-cyan-400 mt-1"></i> Processed deposits,
+                            withdrawals, and transaction verification</li>
+                    
+                    </ul>
+                </div>
+
+                <!-- Restaurant Cashier -->
+                <div class="glass rounded-3xl p-10 relative">
+                    <div
+                        class="absolute -left-3 top-10 w-6 h-6 bg-amber-400 rounded-full flex items-center justify-center text-slate-950 text-xs font-bold">
+                        R</div>
+
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <div class="text-2xl font-semibold">Cashier</div>
+                            <div class="text-cyan-400">Restaurant</div>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-3 text-slate-300">
+                        <li class="flex gap-3"><i class="fas fa-check text-cyan-400 mt-1"></i> Managed cash handling and
+                            POS operations</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-cyan-400 mt-1"></i> Provided excellent
+                            customer service in a fast-paced environment</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-cyan-400 mt-1"></i> Prepared daily sales
+                            reports and maintained accurate records</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects" class="section py-24 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="heading-font text-5xl font-bold">Featured Projects</h2>
+                    <p class="text-slate-400 mt-3">Completed projects showcasing my full-stack, networking, and software
+                        development skills</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Tourism Platform -->
+                <div class="project-card glass rounded-3xl overflow-hidden">
+                    <div class="h-56 overflow-hidden">
+                        <img src="sid.jpg" alt="Tourism Platform"
+                            class="project-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <div class="uppercase text-xs tracking-widest text-cyan-400 mb-2">Full Stack Project</div>
+                        <h3 class="text-2xl font-semibold mb-3">Web-Based Community Led Cultural Tourism Platform</h3>
+                        <p class="text-slate-400 line-clamp-4 mb-6">
+                            Community tourism platform for Eastern Sidama Zone featuring booking system, user
+                            authentication, admin dashboard, guide management, and payment integration.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">React</span>
+                            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Node.js</span>
+                            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Express</span>
+                            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">MongoDB</span>
+                            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Tailwind CSS</span>
+                            
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://github.com/yididiya12/Web-Based-Community-Led-Cultural-Tourism-Platform-for-Eastern-Sidama.git" target="_blank"
+                                class="flex-1 py-3 text-center bg-white text-slate-900 rounded-2xl hover:bg-cyan-400 transition-all text-sm font-medium">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- House Rental -->
+                <div class="project-card glass rounded-3xl overflow-hidden">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://images.ethiopiapropertycentre.com/properties/images/thumbs/10120/06a117e029ea32-g5-building-for-rent-bole-addis-ababa.jpg" alt="House Rental"
+                            class="project-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <div class="uppercase text-xs tracking-widest text-amber-400 mb-2">Web Application</div>
+                        <h3 class="text-2xl font-semibold mb-3">House Rental Management System</h3>
+                        <p class="text-slate-400 line-clamp-4 mb-6">
+                            Full-featured house rental platform with property listings, user authentication, booking
+                            management, and admin dashboard.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">PHP</span>
+                            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">MySQL</span>
+                            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">JavaScript</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://github.com/yididiya12/HouseRentalMg-PHP.git" target="_blank"
+                                class="flex-1 py-3 text-center bg-white text-slate-900 rounded-2xl hover:bg-cyan-400 transition-all text-sm font-medium">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tele-Health -->
+                <div class="project-card glass rounded-3xl overflow-hidden">
+                    <div class="h-56 overflow-hidden">
+                        <img src="te.jpg" alt="Tele-Health"
+                            class="project-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <div class="uppercase text-xs tracking-widest text-emerald-400 mb-2">Innovation Project</div>
+                        <h3 class="text-2xl font-semibold mb-3">Tele-Health Ethiopia</h3>
+                        <p class="text-slate-400 line-clamp-4 mb-6">
+                            SMS/USSD healthcare platform designed to improve healthcare accessibility for rural
+                            communities in Borana using mobile technology.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">SMS/USSD</span>
+                            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Mobile Health</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://github.com/yididiya12" target="_blank"
+                                class="flex-1 py-3 text-center bg-white text-slate-900 rounded-2xl hover:bg-cyan-400 transition-all text-sm font-medium">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campus Network -->
+                <div class="project-card glass rounded-3xl overflow-hidden">
+                    <div class="h-56 overflow-hidden">
+                        <img src="net.png" alt="Campus Network"
+                            class="project-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <div class="uppercase text-xs tracking-widest text-blue-400 mb-2">Network Design</div>
+                        <h3 class="text-2xl font-semibold mb-3">Campus Area Network Design</h3>
+                        <p class="text-slate-400 line-clamp-4 mb-6">
+                            Designed a complete campus area network using Cisco Packet Tracer with VLANs, routing,
+                            switching, DHCP, static IP, and network segmentation.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Cisco Packet Tracer</span>
+                            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">VLAN</span>
+                            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Routing</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://github.com/yididiya12" target="_blank"
+                                class="flex-1 py-3 text-center bg-white text-slate-900 rounded-2xl hover:bg-cyan-400 transition-all text-sm font-medium">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz App -->
+                <div class="project-card glass rounded-3xl overflow-hidden">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://play-lh.googleusercontent.com/22_ySMxLpiU_99pI527Iknr1_Rj9U8hqnAYRWUHdorIdGjFTbRNdpRUqnYtbCXGzpNQ6O3wFtlzNOjrF-DHqSoU=w526-h296-rw" alt="Quiz Application"
+                            class="project-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <div class="uppercase text-xs tracking-widest text-indigo-400 mb-2">Desktop Application</div>
+                        <h3 class="text-2xl font-semibold mb-3">Quiz Application</h3>
+                        <p class="text-slate-400 line-clamp-4 mb-6">
+                            Interactive desktop quiz application built with Java featuring multiple-choice questions,
+                            scoring system, and user-friendly interface.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Java</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://github.com/yididiya12/quize-app.git" target="_blank"
+                                class="flex-1 py-3 text-center bg-white text-slate-900 rounded-2xl hover:bg-cyan-400 transition-all text-sm font-medium">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculator -->
+                <div class="project-card glass rounded-3xl overflow-hidden">
+                    <div class="h-56 overflow-hidden">
+                        <img src="cal.jpg" alt="Calculator Application"
+                            class="project-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <div class="uppercase text-xs tracking-widest text-green-400 mb-2">Python Application</div>
+                        <h3 class="text-2xl font-semibold mb-3">Calculator Application</h3>
+                        <p class="text-slate-400 line-clamp-4 mb-6">
+                            GUI-based calculator supporting arithmetic operations, built with Python to demonstrate
+                            clean code and user interface design.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Python</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://github.com/yididiya12/calculator.python.git" target="_blank"
+                                class="flex-1 py-3 text-center bg-white text-slate-900 rounded-2xl hover:bg-cyan-400 transition-all text-sm font-medium">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills" class="section py-24 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="heading-font text-5xl font-bold text-center mb-16">Technical Skills</h2>
+
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- Programming -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-8 flex items-center gap-3"><i class="fas fa-code"></i>
+                        Programming Languages</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">Java</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">Python</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">JavaScript</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">PHP</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">C++</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">HTML5</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">CSS3</span>
+                    </div>
+                </div>
+
+                <!-- Web & Database -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-8 flex items-center gap-3"><i class="fas fa-database"></i> Web &
+                        Database</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">React</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">Node.js</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">Express.js</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">REST API</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">Tailwind CSS</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">MySQL</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">MongoDB</span>
+                    </div>
+                </div>
+
+                <!-- Networking -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-8 flex items-center gap-3"><i class="fas fa-network-wired"></i>
+                        Networking</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">Cisco Packet Tracer</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">VLAN Configuration</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">Routing & Switching</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">DHCP</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">Static IP Addressing</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">Network Troubleshooting</span>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-8 flex items-center gap-3"><i class="fas fa-tools"></i> Tools &
+                        Others</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">Git & GitHub</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">VS Code</span>
+                        <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">Microsoft Office</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Open to Work -->
+    <section class="section py-24 bg-slate-900 border-t border-b border-white/10">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="heading-font text-5xl font-bold mb-8">Open to Work</h2>
+            <p class="text-xl text-slate-300 max-w-2xl mx-auto">
+                I am currently seeking full-time opportunities in:
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 mt-10">
+                <span class="px-6 py-3 bg-white/10 rounded-3xl">Full Stack Development</span>
+                <span class="px-6 py-3 bg-white/10 rounded-3xl">Front-End Development</span>
+        
+                <span class="px-6 py-3 bg-white/10 rounded-3xl">Networking</span>
+                <span class="px-6 py-3 bg-white/10 rounded-3xl">IT Support</span>
+                <span class="px-6 py-3 bg-white/10 rounded-3xl">System Administration</span>
+            </div>
+            <p class="mt-12 text-slate-400 max-w-md mx-auto">
+                Passionate about learning new technologies, solving real-world problems, and contributing to dynamic,
+                innovative teams.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section py-24 bg-slate-950">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="heading-font text-5xl font-bold mb-8">Let's Connect</h2>
+            <p class="text-slate-400 mb-12">I am actively looking for full-time opportunities and open to discussions.
+            </p>
+
+            <div class="flex flex-col md:flex-row gap-6 justify-center">
+                <a href="mailto:yididiyabishawyidu@gmail.com"
+                    class="flex-1 md:max-w-xs glass px-8 py-8 rounded-3xl hover:scale-105 transition-transform flex flex-col items-center">
+                    <i class="fas fa-envelope text-4xl mb-4 text-cyan-400"></i>
+                    <div class="font-medium">Email</div>
+                    <div class="text-sm text-slate-400 mt-2">yididiyabishawyidu@gmail.com</div>
+                </a>
+
+                <a href="https://www.linkedin.com/in/yididiya-bishaw-5b5592363/" target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 md:max-w-xs glass px-8 py-8 rounded-3xl hover:scale-105 transition-transform flex flex-col items-center">
+                    <i class="fab fa-linkedin text-4xl mb-4 text-cyan-400"></i>
+                    <div class="font-medium">LinkedIn</div>
+                </a>
+
+                <a href="https://github.com/yididiya12" target="_blank" rel="noopener noreferrer"
+                    class="flex-1 md:max-w-xs glass px-8 py-8 rounded-3xl hover:scale-105 transition-transform flex flex-col items-center">
+                    <i class="fab fa-github text-4xl mb-4 text-cyan-400"></i>
+                    <div class="font-medium">GitHub</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 text-center text-sm text-slate-500">
+            <p>&copy; 2026 Yididiya Bishaw. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-2xl');
+            } else {
+                nav.classList.remove('shadow-2xl');
+            }
+        });
+    </script>
+</body>
+
+</html>
